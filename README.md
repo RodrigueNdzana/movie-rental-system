@@ -307,17 +307,67 @@ The service layer validates inputs, enforces business rules, and separates appli
 
 #### 🌐 REST API
 
-RESTful API endpoints were implemented using Express.js to expose system functionality.
+## REST API
 
-Implemented endpoints include:
+The application exposes a RESTful API built with Express.js for managing movies, users, and rentals.
 
-- GET /api/movies
-- POST /api/movies
-- GET /api/users
-- POST /api/users
-- GET /api/rentals
-- POST /api/rentals
-- POST /api/rentals/{id}/complete
+### API Endpoints
+
+| HTTP Method | Endpoint                     | Description                         | Request Body                                         |
+| ----------- | ---------------------------- | ----------------------------------- | ---------------------------------------------------- |
+| `GET`       | `/api/movies`                | Retrieve all movies                 | None                                                 |
+| `POST`      | `/api/movies`                | Add a new movie                     | `title`, `genre`, `numberInStock`, `dailyRentalRate` |
+| `GET`       | `/api/users`                 | Retrieve all users                  | None                                                 |
+| `POST`      | `/api/users`                 | Register a new user                 | `name`, `email`, `password`                          |
+| `GET`       | `/api/rentals`               | Retrieve all rental records         | None                                                 |
+| `POST`      | `/api/rentals`               | Create a new rental                 | `customerId`, `movieId`                              |
+| `POST`      | `/api/rentals/{id}/complete` | Mark a rental as returned/completed | None                                                 |
+
+### Request Body Examples
+
+#### Create a Movie
+
+```json
+{
+  "title": "Inception",
+  "genre": "Sci-Fi",
+  "numberInStock": 10,
+  "dailyRentalRate": 2.5
+}
+```
+
+#### Register a User
+
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "securePassword123"
+}
+```
+
+#### Create a Rental
+
+```json
+{
+  "customerId": "64f8a1b2c3d4e5f6",
+  "movieId": "74f9b2c3d4e5f6g7"
+}
+```
+
+### Response Status Codes
+
+| Status Code                 | Description                       |
+| --------------------------- | --------------------------------- |
+| `200 OK`                    | Request completed successfully    |
+| `201 Created`               | Resource created successfully     |
+| `400 Bad Request`           | Invalid request data              |
+| `404 Not Found`             | Requested resource does not exist |
+| `500 Internal Server Error` | Unexpected server error           |
+
+```
+```
+
 
 📄 [SCREENSHOTS](ASSIGNMENT12_SCREENSHOTS.md)
 
