@@ -496,12 +496,12 @@ npm start
 
 The repository has been prepared for external contributors through:
 
-* Contribution guidelines
-* Issue labeling
-* Project roadmap
-* CI/CD automation
-* Branch protection rules
-* Pull request workflow
+- Contribution guidelines
+- Issue labeling
+- Project roadmap
+- CI/CD automation
+- Branch protection rules
+- Pull request workflow
 
 ---
 
